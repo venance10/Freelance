@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venance Houndété — Expert Cybersécurité & Design Graphique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,700;0,900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --navy: #0a1929;
+            --accent: #e74c3c;
+            --light-bg: #f5f7fa;
+            --text-dark: #1a1a1a;
+            --text-light: #666;
+            --white: #ffffff;
+            --success: #27ae60;
+            --warning: #f39c12;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            background: var(--white);
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--navy);
+            padding: 1.5rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        nav ul {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--accent);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a52 100%);
+            color: var(--white);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-family: 'Fraunces', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            line-height: 1.1;
+        }
+
+        .hero .subtitle {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .hero .tagline {
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 2rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border: 2px solid var(--accent);
+            border-radius: 4px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: #c0392b;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--white);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 0;
+        }
+
+        section h2 {
+            font-family: 'Fraunces', serif;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-align: center;
+            color: var(--navy);
+        }
+
+        /* Services */
+        #services {
+            background: var(--light-bg);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .service-card h3 {
+            color: var(--navy);
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Projets */
+        #projets {
+            background: var(--white);
+        }
+
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--light-bg);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .project-image {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a52 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            font-size: 3rem;
+        }
+
+        .project-content {
+            padding: 1.5rem;
+        }
+
+        .project-content h3 {
+            color: var(--navy);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .project-type {
+            color: var(--accent);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .project-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .project-skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .skill-tag {
+            background: var(--navy);
+            color: var(--white);
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        /* Tarifs */
+        #tarifs {
+            background: var(--light-bg);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .pricing-card {
+            background: var(--white);
+            border-radius: 8px;
+            padding: 2rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--accent);
+            transform: scale(1.05);
+        }
+
+        .pricing-card:hover {
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+        .price-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--navy);
+        }
+
+        .price {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+
+        .price-currency {
+            font-size: 1rem;
+            vertical-align: super;
+        }
+
+        .price-period {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .price-features {
+            text-align: left;
+            margin: 2rem 0;
+        }
+
+        .price-features li {
+            padding: 0.75rem 0;
+            border-bottom: 1px solid #eee;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .price-features li:last-child {
+            border-bottom: none;
+        }
+
+        .price-features li:before {
+            content: "✓ ";
+            color: var(--success);
+            font-weight: 700;
+            margin-right: 0.5rem;
+        }
+
+        .pricing-card .btn {
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        /* Compétences */
+        #competences {
+            background: var(--white);
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .skill-category {
+            background: var(--light-bg);
+            padding: 2rem;
+            border-radius: 8px;
+        }
+
+        .skill-category h3 {
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+        }
+
+        .skill-category ul {
+            list-style: none;
+        }
+
+        .skill-category li {
+            padding: 0.5rem 0;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .skill-category li:before {
+            content: "▸ ";
+            color: var(--accent);
+            margin-right: 0.5rem;
+            font-weight: bold;
+        }
+
+        /* Contact */
+        #contact {
+            background: linear-gradient(135deg, var(--navy) 0%, #1a3a52 100%);
+            color: var(--white);
+            text-align: center;
+        }
+
+        #contact h2 {
+            color: var(--white);
+        }
+
+        .contact-methods {
+            display: flex;
+            gap: 3rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 3rem;
+        }
+
+        .contact-method {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .contact-method a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: opacity 0.3s;
+        }
+
+        .contact-method a:hover {
+            opacity: 0.8;
+        }
+
+        /* Footer */
+        footer {
+            background: #051520;
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero .subtitle {
+                font-size: 1.1rem;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            nav ul {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .pricing-card.featured {
+                transform: scale(1);
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#projets">Projets</a></li>
+            <li><a href="#tarifs">Tarifs</a></li>
+            <li><a href="#competences">Compétences</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="tagline">🔒 Cybersécurité + Design Graphique</div>
+            <h1>Venance Houndété</h1>
+            <p class="subtitle">Consultant Digital Full-Stack — Sécurité des applications web & Communication visuelle professionnelle</p>
+            <p style="font-size: 1rem; opacity: 0.9; margin-bottom: 2rem;">Audit de sécurité • Design Graphique • Développement • Stratégie digitale</p>
+            <div class="cta-buttons">
+                <a href="#contact" class="btn btn-primary">Demander un audit</a>
+                <a href="#projets" class="btn btn-secondary">Voir les projets</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+        <div class="container">
+            <h2>Mes Services</h2>
+            <div class="services-grid">
+                <!-- Cybersécurité -->
+                <div class="service-card">
+                    <div class="service-icon">🔍</div>
+                    <h3>Audit de Sécurité Web</h3>
+                    <p>Analyse complète de vos applications web : vulnérabilités, configurations, exposures. Rapport détaillé avec recommandations prioritaires.</p>
+                </div>
+
+                <!-- Pentest -->
+                <div class="service-card">
+                    <div class="service-icon">⚔️</div>
+                    <h3>Test de Pénétration</h3>
+                    <p>Simulation d'attaque autorisée pour identifier les failles avant qu'un vrai attaquant ne les découvre.</p>
+                </div>
+
+                <!-- Compliance -->
+                <div class="service-card">
+                    <div class="service-icon">✅</div>
+                    <h3>GRC & Conformité</h3>
+                    <p>Gouvernance, risques et conformité. Audit politique de sécurité, documentation, mise en place de bonnes pratiques.</p>
+                </div>
+
+                <!-- Design Graphique -->
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Design Graphique</h3>
+                    <p>Création d'identité visuelle, affiches, flyers, bannières web, supports pour réseaux sociaux — cohésion de marque professionnelle.</p>
+                </div>
+
+                <!-- Communication Visuelle -->
+                <div class="service-card">
+                    <div class="service-icon">📱</div>
+                    <h3>Communication Digitale</h3>
+                    <p>Stratégie et création pour réseaux sociaux (Facebook, TikTok, Instagram) — vidéos, graphiques, calendrier éditorial.</p>
+                </div>
+
+                <!-- Conseils -->
+                <div class="service-card">
+                    <div class="service-icon">💡</div>
+                    <h3>Conseil Digital</h3>
+                    <p>Accompagnement sur la stratégie digitale, choix technologiques, formation des équipes aux bonnes pratiques sécurité.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projets -->
+    <section id="projets">
+        <div class="container">
+            <h2>Projets Récents</h2>
+            <div class="projets-grid">
+                <!-- Audit asofind.com -->
+                <div class="project-card">
+                    <div class="project-image">🔐</div>
+                    <div class="project-content">
+                        <div class="project-type">Cybersécurité</div>
+                        <h3>Audit asofind.com</h3>
+                        <p>Plateforme e-commerce africaine (fashion). Audit complet avec identification de 8+ vulnérabilités critiques et recommandations de correction.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">Nmap</span>
+                            <span class="skill-tag">OWASP ZAP</span>
+                            <span class="skill-tag">Django</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Audit Mens Molem -->
+                <div class="project-card">
+                    <div class="project-image">🎯</div>
+                    <div class="project-content">
+                        <div class="project-type">Pentest</div>
+                        <h3>Test de Pénétration Mens Molem</h3>
+                        <p>Audit approfondi avec 17 vulnérabilités identifiées, documentation complète, recommandations prioritaires de remédiation.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">Pentest</span>
+                            <span class="skill-tag">GRC</span>
+                            <span class="skill-tag">Rapport</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Campagne RCC -->
+                <div class="project-card">
+                    <div class="project-image">🎨</div>
+                    <div class="project-content">
+                        <div class="project-type">Design Graphique</div>
+                        <h3>Campagne Digitale RCC</h3>
+                        <p>Campagne complète pour "Rénovation Charismatique Catholique" — affiches, flyers, visuels réseaux sociaux, branding visuel.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">Photoshop</span>
+                            <span class="skill-tag">Canva</span>
+                            <span class="skill-tag">Social Media</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Projet giftyzi -->
+                <div class="project-card">
+                    <div class="project-image">🛡️</div>
+                    <div class="project-content">
+                        <div class="project-type">Sécurité</div>
+                        <h3>Audit Sécurité giftyzi.com</h3>
+                        <p>Plateforme de cadeaux en ligne. Analyse de configuration, identification de exposures Django et misconfigurations Apache.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">Nmap</span>
+                            <span class="skill-tag">ZAP</span>
+                            <span class="skill-tag">Ubuntu</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Formation Grafnet -->
+                <div class="project-card">
+                    <div class="project-image">📚</div>
+                    <div class="project-content">
+                        <div class="project-type">Internship</div>
+                        <h3>Cybersécurité GRC @ Grafnet</h3>
+                        <p>Formation et pratique en audit GRC, pentest, rapport de sécurité. Mise en place d'audit automatisé, documentations réutilisables.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">GRC</span>
+                            <span class="skill-tag">Audit</span>
+                            <span class="skill-tag">Formation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Développement Web -->
+                <div class="project-card">
+                    <div class="project-image">💻</div>
+                    <div class="project-content">
+                        <div class="project-type">Développement</div>
+                        <h3>Projets Académiques UAC</h3>
+                        <p>Applications web développées lors de formation à l'Université Abomey-Calavi. Gestion de projets, backend, frontend intégré.</p>
+                        <div class="project-skills">
+                            <span class="skill-tag">HTML/CSS/JS</span>
+                            <span class="skill-tag">Python</span>
+                            <span class="skill-tag">Bases de Données</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tarifs -->
+    <section id="tarifs">
+        <div class="container">
+            <h2>Tarifs & Offres</h2>
+            <p style="text-align: center; color: var(--text-light); margin-bottom: 2rem; font-size: 1rem;">Tarification flexible en FCFA. Devis personnalisé sur demande.</p>
+            
+            <div class="pricing-grid">
+                <!-- Formule Starter -->
+                <div class="pricing-card">
+                    <div class="price-title">Audit Quick</div>
+                    <div class="price"><span class="price-currency">₣</span>150.000</div>
+                    <div class="price-period">par engagement</div>
+                    <ul class="price-features">
+                        <li>Scan basique de vulnérabilités</li>
+                        <li>Rapport simplifié (10 pages max)</li>
+                        <li>5 recommandations prioritaires</li>
+                        <li>Support email 7 jours</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Demander</a>
+                </div>
+
+                <!-- Formule Pro (vedette) -->
+                <div class="pricing-card featured">
+                    <div class="price-title">Audit Complet</div>
+                    <div class="price"><span class="price-currency">₣</span>400.000</div>
+                    <div class="price-period">par audit</div>
+                    <ul class="price-features">
+                        <li>Audit OWASP Top 10 complet</li>
+                        <li>Rapport détaillé (30+ pages)</li>
+                        <li>Priorité de corrections</li>
+                        <li>Consultation post-audit</li>
+                        <li>Support 15 jours</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Commencer</a>
+                </div>
+
+                <!-- Formule Enterprise -->
+                <div class="pricing-card">
+                    <div class="price-title">Pack Enterprise</div>
+                    <div class="price"><span class="price-currency">₣</span>800.000</div>
+                    <div class="price-period">par mois (retainer)</div>
+                    <ul class="price-features">
+                        <li>Audits mensuels illimités</li>
+                        <li>Pentest trimestriel</li>
+                        <li>Accompagnement GRC</li>
+                        <li>Formation équipe</li>
+                        <li>Support prioritaire 24h</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Négocier</a>
+                </div>
+
+                <!-- Design Graphique -->
+                <div class="pricing-card">
+                    <div class="price-title">Design Graphique</div>
+                    <div class="price"><span class="price-currency">₣</span>50.000</div>
+                    <div class="price-period">par projet</div>
+                    <ul class="price-features">
+                        <li>1–3 concepts initiaux</li>
+                        <li>Révisions illimitées</li>
+                        <li>Formats multiples (print/web)</li>
+                        <li>Fichiers haute résolution</li>
+                    </ul>
+                    <a href="#contact" class="btn btn-secondary">Demander</a>
+                </div>
+            </div>
+
+            <p style="text-align: center; color: var(--text-light); margin-top: 3rem; font-size: 0.95rem;">
+                <strong>📌 Offre de lancement :</strong> -20% sur audit complet + design graphique combinés pour les 5 premiers clients (jusqu'au 30 juin 2026)
+            </p>
+        </div>
+    </section>
+
+    <!-- Compétences -->
+    <section id="competences">
+        <div class="container">
+            <h2>Compétences Techniques</h2>
+            <div class="skills-container">
+                <!-- Cybersécurité -->
+                <div class="skill-category">
+                    <h3>🔒 Cybersécurité</h3>
+                    <ul>
+                        <li>Nmap — scan et reconnaissance</li>
+                        <li>OWASP ZAP — pentest automatisé</li>
+                        <li>Burp Suite — analyse manuelle</li>
+                        <li>Django security audit</li>
+                        <li>Configuration servers (Apache, Nginx)</li>
+                        <li>GRC — Gouvernance & Compliance</li>
+                    </ul>
+                </div>
+
+                <!-- Développement -->
+                <div class="skill-category">
+                    <h3>💻 Développement</h3>
+                    <ul>
+                        <li>HTML, CSS, JavaScript</li>
+                        <li>Python (Django, Flask)</li>
+                        <li>SQL — design & optimisation</li>
+                        <li>Git & GitHub</li>
+                        <li>REST APIs</li>
+                        <li>Linux/Ubuntu (bash, scripts)</li>
+                    </ul>
+                </div>
+
+                <!-- Design & Communication -->
+                <div class="skill-category">
+                    <h3>🎨 Design & Communication</h3>
+                    <ul>
+                        <li>Adobe Photoshop</li>
+                        <li>Canva — design rapide</li>
+                        <li>OBS Studio — streaming/vidéo</li>
+                        <li>Figma — prototypage UI</li>
+                        <li>Social media strategy</li>
+                        <li>Communication digitale</li>
+                    </ul>
+                </div>
+
+                <!-- Outils Métier -->
+                <div class="skill-category">
+                    <h3>🛠️ Outils Métier</h3>
+                    <ul>
+                        <li>MS Office (Word, Excel, PowerPoint)</li>
+                        <li>VirtualBox — environnements test</li>
+                        <li>npm, pip — gestion packages</li>
+                        <li>Docker — containerisation</li>
+                        <li>Jira/Trello — gestion projets</li>
+                        <li>Rapport & documentation</li>
+                    </ul>
+                </div>
+
+                <!-- Certifications -->
+                <div class="skill-category">
+                    <h3>📜 Certifications</h3>
+                    <ul>
+                        <li>Cisco NetAcad "Introduction to Cybersecurity"</li>
+                        <li>Internship cybersecurity GRC (Grafnet SARL)</li>
+                        <li>Projets académiques UAC validés</li>
+                        <li>Audits professionnels réalisés</li>
+                    </ul>
+                </div>
+
+                <!-- Langues -->
+                <div class="skill-category">
+                    <h3>🌍 Langues</h3>
+                    <ul>
+                        <li>Français — natif</li>
+                        <li>Anglais — courant professionnel</li>
+                        <li>Fon — natif</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+        <div class="container">
+            <h2>Prêt à Collaborer ?</h2>
+            <p style="font-size: 1.1rem; margin: 1.5rem 0;">Audit, design, conseil — je suis disponible pour vos projets. Contactez-moi directement :</p>
+            
+            <div class="contact-methods">
+                <div class="contact-method">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">📧 Email</div>
+                    <a href="mailto:venance.houndete@gmail.com">venance.houndete@gmail.com</a>
+                </div>
+                <div class="contact-method">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">💬 WhatsApp</div>
+                    <a href="https://wa.me/22963574741" target="_blank">+229 63 57 47 41</a>
+                </div>
+                <div class="contact-method">
+                    <div style="font-size: 1rem; margin-bottom: 0.5rem;">💼 LinkedIn</div>
+                    <a href="https://linkedin.com/in/venance-houndete" target="_blank">linkedin.com/in/venance-houndete</a>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 8px;">
+                <p style="font-size: 0.95rem; margin-bottom: 1rem;">
+                    <strong>Disponibilité actuelle :</strong> Missions ponctuelles et contrats long terme (retainer). 
+                </p>
+                <p style="font-size: 0.9rem; opacity: 0.9;">
+                    ⏱️ Délai de réponse : dans les 24h ouvrables | 📍 Basé à Cotonou, Bénin
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Venance Houndété. Tous droits réservés. | Expert Cybersécurité & Design Graphique</p>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem;">Siège : Cotonou, Bénin 🇧🇯 | Disponible en freelance panafricain</p>
+    </footer>
+
+</body>
+</html>
